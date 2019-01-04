@@ -38,13 +38,13 @@ Most of my lights are triggered with a motion sensor and that's how my automatio
         brightness_pct: '{% if states.sun.sun.attributes.elevation <= -35 %}10{% elif states.sun.sun.attributes.elevation <= -22 %}25{% elif states.sun.sun.attributes.elevation <= -15 %}50{% elif states.sun.sun.attributes.elevation <= -6 %}75{% elif states.sun.sun.attributes.elevation > -6 %}100{% else %}0{% endif %}'
 ```
 ### Conditions
-The first condition ensures the lights only come on if the natural light in the room is dark enough as I don't need the lights on with the shades open. You can remove this if you don't have a light sensor.
+* The first condition ensures the lights only come on if the natural light in the room is dark enough as I don't need the lights on with the shades open. You can remove this if you don't have a light sensor.
 
-The second conditions ensures that the automation will trigger only if my wife or I are at home. We have a cat so this is important for us.
+* The second conditions ensures that the automation will trigger only if my wife or I are at home. We have a cat so this is important for us.
 
-The third condition is crucial because of the second automation that will follow this one. Because our trigger is a motion sensor, I don't need this automation to constantly trigger with movement and possibly interfere with the second automation.
+* The third condition is crucial because of the second automation that will follow this one. Because our trigger is a motion sensor, I don't need this automation to constantly trigger with movement and possibly interfere with the second automation.
 
-The fourth and fifth conditions ensure the lights do not turn on if we're watching a movie or something on the TV.
+* The fourth and fifth conditions ensure the lights do not turn on if we're watching a movie or something on the TV.
 
 ### The Action
 Here is where the elevation data you chose comes in. I chose five elevation points to use for mine but you can have as many as you want. **_Starting with the lowest elevation first_**, this action compares the sun's current elevation and determines if it's less than or equal to -35. If the sun is lower than -35, the lights will automatically come on to 10% brightness.
