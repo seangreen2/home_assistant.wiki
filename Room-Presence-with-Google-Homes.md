@@ -8,7 +8,7 @@ For the past few days I have been experimenting with detecting Room Presence via
 
 The detection takes less than ten seconds to determine the room location and so far has a 100% success rate with the automations I have created for it so far. Huge credit to this post on the HA Forums for getting me this far and adapting it for my personal use: https://community.home-assistant.io/t/new-google-home-device-tracker-component-introduced-in-ha-0-83/81755
 
-Note, our apartment is roughly 1,200 sq/ft with a Mini in our Bedroom, Living Room, and Office and the YAML examples will reflect that. Your Google Home placement will also be important as if they are too close together they can give false positives. Your mileage may vary.
+_Note, our apartment is roughly 1,200 sq/ft with a Mini in our Bedroom, Living Room, and Office and the YAML examples will reflect that. Your Google Home placement will also be important as if they are too close together they can give false positives. Your mileage may vary._
 
 For a visual of where my Minis are located, here's a floorplan provided by my Neato. The yellow circles represent each Mini's location: https://i.imgur.com/hwULRnO.jpg
 
