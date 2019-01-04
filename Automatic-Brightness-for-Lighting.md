@@ -1,3 +1,8 @@
+### What you'll need:
+* A dimmable smart light or switch
+
+***
+
 For awhile now I've had my lights automatically dim as the sun went down to make it easier to get ready to sleep. There's also the added bonus of the lights brightening in the morning too and the best part is they share the same automation! The automations below don't require any custom components and are highly customizable.
 
 Some of this may be obvious to some, but I'm sure there are others like me without a technical background that could learn from this.
