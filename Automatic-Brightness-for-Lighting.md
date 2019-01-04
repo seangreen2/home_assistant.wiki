@@ -1,5 +1,5 @@
 ### What you'll need:
-* A dimmable smart light or switch
+* A dimmable **light bulb + switch** or **smart bulb**
 
 ***
 
