@@ -1,3 +1,6 @@
+## WARNING
+The below information has been deprecated and no longer works. My configuration stopped detecting our Pixel 3s and am currently investigating whether it be a problem with Home Assistant or the Google Homes themselves.
+
 ### What you'll need:
 * At least one Google Home (the more the better)
 * A Bluetooth Low Energy capable device (we used our Android phones)
