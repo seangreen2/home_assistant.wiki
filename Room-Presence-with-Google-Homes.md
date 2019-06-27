@@ -55,8 +55,8 @@ Next we'll need to make some Template Sensors to single out and measure the RSSI
     sensors:
       bedroom_sean_gh_rssi:
         value_template: >-
-          {% if is_state("device_tracker.192_168_1_100_3c_28_6d_29_fe_2c", "home") %}
-            {{state_attr('device_tracker.192_168_1_100_3c_28_6d_29_fe_2c', 'rssi')}}
+          {% if is_state("device_tracker.192_168_1_100_3c_28_6d_29_fe_3d", "home") %}
+            {{state_attr('device_tracker.192_168_1_100_3c_28_6d_29_fe_3d', 'rssi')}}
           {% else %}
             -99
           {% endif %}
@@ -65,8 +65,8 @@ Next we'll need to make some Template Sensors to single out and measure the RSSI
     sensors:
       livingroom_sean_gh_rssi:
         value_template: >-
-          {% if is_state("device_tracker.192_168_1_101_3c_28_6d_29_fe_2c", "home") %}
-            {{state_attr('device_tracker.192_168_1_101_3c_28_6d_29_fe_2c', 'rssi')}}
+          {% if is_state("device_tracker.192_168_1_101_3c_28_6d_29_fe_3d", "home") %}
+            {{state_attr('device_tracker.192_168_1_101_3c_28_6d_29_fe_3d', 'rssi')}}
           {% else %}
             -99
           {% endif %}
@@ -75,8 +75,8 @@ Next we'll need to make some Template Sensors to single out and measure the RSSI
     sensors:
       office_sean_gh_rssi:
         value_template: >-
-          {% if is_state("device_tracker.192_168_1_102_3c_28_6d_29_fe_2c", "home") %}
-            {{state_attr('device_tracker.192_168_1_102_3c_28_6d_29_fe_2c', 'rssi')}}
+          {% if is_state("device_tracker.192_168_1_102_3c_28_6d_29_fe_3d", "home") %}
+            {{state_attr('device_tracker.192_168_1_102_3c_28_6d_29_fe_3d', 'rssi')}}
           {% else %}
             -99
           {% endif %}
