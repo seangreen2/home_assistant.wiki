@@ -7,7 +7,7 @@ I have successfully got room presence working again with our Pixel 3 phones. The
 
 ***
 
-For the past few days I have been experimenting with detecting Room Presence via the Bluetooth on our android phones and on our three Google Home Minis. We typically bring our phones with us room to room, but this should work with any other bluetooth devices that are on your person. https://i.imgur.com/jaWMQOP.jpg
+For the past few days I have been experimenting with detecting Room Presence via the Bluetooth on our android phones and on our three Google Home Minis. We typically bring our phones with us room to room, but this should work with any other bluetooth devices that are on your person. https://i.imgur.com/e1VCcdB.jpg
 
 The detection takes less than ten seconds to determine the room location and so far has a 100% success rate with the automations I have created for it so far. Huge credit to this post on the HA Forums for getting me this far and adapting it for my personal use: https://community.home-assistant.io/t/new-google-home-device-tracker-component-introduced-in-ha-0-83/81755
 
