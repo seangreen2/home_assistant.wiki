@@ -81,3 +81,5 @@ The transition automation is triggered solely on the sun's movement _and also on
 And that's it! I get up before sunrise a lot so these automations double their effect by not blinding me in the early morning too. I've been using these for every room for the past few days and everything works flawlessly. What's great about these automations is you can easily adjust your data points and fine tune to your liking on the fly.
 
 _Special thanks to this thread for allowing me to figure this out: https://community.home-assistant.io/t/help-with-creating-an-advanced-sunset-lights-automation/64204/5_
+
+[<img src="https://i.imgur.com/j7pTcmh.png">](https://www.buymeacoffee.com/gi2L3VGSo)
