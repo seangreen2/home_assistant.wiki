@@ -109,3 +109,5 @@ Now here's the Proximity automation. The trigger here is important because as so
 
 ---
 Once your automatons are entered, restart HA and you should be good to go! Now you will enjoy coming to a cooling home or an already cooled home and beat the heat!
+
+[<img src="https://i.imgur.com/j7pTcmh.png">](https://www.buymeacoffee.com/gi2L3VGSo)
