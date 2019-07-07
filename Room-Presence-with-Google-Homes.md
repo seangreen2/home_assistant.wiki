@@ -250,3 +250,5 @@ This is how the RSSI values look for me as well as the input booleans: https://i
         option: Home
 ```
 Next, save your automations and config files and restart Home Assistant. After a few seconds your devices should be detected and start showing their RSSI Values. You can now add this information to your frontend, or set them up to be used in other automations!
+
+[<img src="https://i.imgur.com/j7pTcmh.png">](https://www.buymeacoffee.com/gi2L3VGSo)
