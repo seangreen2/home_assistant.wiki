@@ -99,3 +99,5 @@ This is what you will want this window to look with the Server:Port field contai
 After you have entered all your information as per the image above, tap the <- arrow in the upper left corner and you task will be ready! Tap the the <- arrow one more time to be taken back to the Profile screen where you began and you should have your Profile ready to go. 
 
 You can now test to see if everything works. If the conditions you specified in the script are met, HA should turn off all the lights you have specified upon plugging your phone in to charge! No more flicking switches or telling Google/Alexa to turn off the lights for you.
+
+[<img src="https://i.imgur.com/j7pTcmh.png">](https://www.buymeacoffee.com/gi2L3VGSo)
