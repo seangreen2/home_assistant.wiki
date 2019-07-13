@@ -1,4 +1,4 @@
-Google has once again made changes to their API which may lock Home Assistant out. Currently there is not guarantee this will continue to work. You can follow the issue here: https://github.com/home-assistant/home-assistant/issues/24815
+Google has once again made changes to their API which may lock Home Assistant out. Currently there is no guarantee this will continue to work. You can follow the issue here: https://github.com/home-assistant/home-assistant/issues/24815
 
 ---
 ## NOW WORKS AGAIN!
