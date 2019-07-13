@@ -1,3 +1,6 @@
+Google has once again made changes to their API which may lock Home Assistant out. Currently there is not guarantee this will continue to work. You can follow the issue here: https://github.com/home-assistant/home-assistant/issues/24815
+
+---
 ## NOW WORKS AGAIN!
 I have successfully got room presence working again with our Pixel 3 phones. The steps below have been updated with the new information. Your results will vary as I cannot guarantee that my steps will also work for you.
 
