@@ -1,8 +1,6 @@
-Google has once again made changes to their API which may lock Home Assistant out. Currently there is no guarantee this will continue to work. You can follow the issue here: https://github.com/home-assistant/home-assistant/issues/24815
+## Due to Google's API changes the Google Home integration will soon be removed from Home Assistant and I will eventually remove this page from my wiki. I have developed a Room Presence Logic automation that I will write up about when I have the time.
 
 ---
-## NOW WORKS AGAIN!
-I have successfully got room presence working again with our Pixel 3 phones. The steps below have been updated with the new information. Your results will vary as I cannot guarantee that my steps will also work for you.
 
 ### What you'll need:
 * At least one Google Home (the more the better)
