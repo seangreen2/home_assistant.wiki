@@ -86,7 +86,7 @@ Now here's the Proximity automation. The trigger here is important because as so
             {% if states('sensor.season') == 'spring' or states('sensor.season') == 'summer' %}
               cool
             {% elif states('sensor.season') == 'autumn' %}
-              heat
+              auto
             {% else %}
               heat
             {% endif %}
