@@ -57,7 +57,7 @@ Once confirmed, we now need to add some automatons! We own a Nest Thermostat whi
 The actions in this automation sets our Nest to Eco Mode as well as the home satus to "Away". Pretty basic stuff.
 
 ---
-Now here's the Proximity automation. The trigger here is important because as soon as HA detects our phones are within 15 miles of our home, the automation will fire and the home will start cooling down (or heating if it's winter). Feel free to adjust the proximity number to whatever your liking if you want it to fire sooner or later.
+Now here's the Proximity automation. The trigger here is important because as soon as HA detects our phones are within 5 miles of our home, the automation will fire and the home will start cooling down (or heating if it's winter). Feel free to adjust the proximity number to whatever your liking if you want it to fire sooner or later.
 
 ```
   - alias: 'Climate Proximity'
