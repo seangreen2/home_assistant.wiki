@@ -40,57 +40,57 @@ Go ahead and save your file and restart HA to confirm that you have a *proximity
 
 Once confirmed, we now need to add some automatons! We own a Nest Thermostat which is capable of presence detection, but I always found it incredibly unreliable. I disabled all presence setting for Nest and use HA solely to control it. This also means that whenever the house becomes empty, an automation sets the Nest to Away and Eco mode. I'm going to include my automatons for Away Mode so the following automatons make sense.
 
-     - alias: 'Away Mode'
-        initial_state: 'on'
-        trigger:
-          platform: state
-          entity_id: group.family
-          to: 'not_home'
-        action:
-          - service: climate.set_operation_mode
-            data:
-              entity_id: climate.living_room
-              operation_mode: 'eco'
-          - service: climate.set_away_mode
-            data:
-              entity_id: climate.living_room
-              away_mode: 'on'
+```
+  - alias: 'Away Mode'
+    initial_state: 'on'
+    trigger:
+      platform: state
+      entity_id: group.family
+      to: 'not_home'
+    action:
+      - service: climate.set_preset_mode
+        data:
+          entity_id: climate.living_room
+          preset_mode: 'Away and Eco'
+```
 		  
 The actions in this automation sets our Nest to Eco Mode as well as the home satus to "Away". Pretty basic stuff.
 
 ---
 Now here's the Proximity automation. The trigger here is important because as soon as HA detects our phones are within 15 miles of our home, the automation will fire and the home will start cooling down (or heating if it's winter). Feel free to adjust the proximity number to whatever your liking if you want it to fire sooner or later.
 
-      - alias: 'Nest Proximity'
-        initial_state: 'on'
-        trigger:
-          platform: numeric_state
-          entity_id: proximity.home
-          below: 15 #in miles
-        condition:
-          condition: and
-          conditions:
-            - condition: state
-              entity_id: group.family
-              state: 'not_home'
-            - condition: template
-              value_template: '{{ states.proximity.home.attributes.dir_of_travel == "towards" }}'
-        action:
-          - service: climate.set_operation_mode
-            data_template:
-              entity_id: climate.living_room
-              operation_mode: >
-                {% if states('sensor.season') == 'spring' or states('sensor.season') == 'summer' %}
-                  cool
-                {% elif states('sensor.season') == 'autumn' %}
-                  auto
-                {% else %}
-                  heat
-                {% endif %}
-          - service: climate.set_away_mode
-            data:
-              entity_id: climate.living_room
-              away_mode: 'off'
+```
+  - alias: 'Climate Proximity'
+    initial_state: 'on'
+    trigger:
+      platform: numeric_state
+      entity_id: proximity.home
+      below: 5
+    condition:
+      condition: and
+      conditions:
+        - condition: state
+          entity_id: group.family
+          state: 'not_home'
+        - condition: template
+          value_template: '{{ states.proximity.home.attributes.dir_of_travel == "towards" }}'
+    action:
+      - service: climate.set_preset_mode
+        data:
+          entity_id: climate.living_room
+          preset_mode: 'none'
+      - service: climate.set_hvac_mode
+        data_template:
+          entity_id: climate.living_room
+          hvac_mode: >
+            {% if states('sensor.season') == 'spring' or states('sensor.season') == 'summer' %}
+              cool
+            {% elif states('sensor.season') == 'autumn' %}
+              heat
+            {% else %}
+              heat
+            {% endif %}
+```
 		  
 **The Conditions:**
 
