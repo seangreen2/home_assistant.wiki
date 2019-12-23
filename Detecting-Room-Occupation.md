@@ -210,3 +210,56 @@ Finally the final room, the Bedroom. This will be very similar in practice to th
         data:
           entity_id: input_boolean.bedroom_occupied
 ```
+**The Actions**
+1. Motion trigger
+1. Actions two and three look to see if we are in bed or not to sleep. Upon plugging in our phones to charge at night, a script is triggered that performs various tasks including turning on a sleeping input boolean.
+
+**The Condition**
+1. Cats.
+
+**The Action**
+1. Turns on the Bedroom input boolean which also begins the timer to determine if the Living Room is occupied or not.
+
+***
+Here's how the system determines if the Bedroom is unoccupied.
+```
+  - alias: Bedroom unoccupied
+    initial_state: 'on'
+    trigger:
+      - platform: state
+        entity_id: group.bedroom_motion
+        to: 'off'
+        for:
+          minutes: 6
+    condition:
+      - condition: state
+        entity_id: input_boolean.bedroom_occupied
+        state: 'on'
+      - condition: template
+        value_template: "{{ not is_state('media_player.bedroom_tv', 'playing') }}" # NOT condition
+      - condition: template
+        value_template: "{{ not is_state('media_player.bedroom_tv', 'paused') }}" # NOT condition
+      - condition: template
+        value_template: "{{ not is_state('media_player.bedroom_speaker', 'playing') }}" # NOT condition
+      - condition: state
+        entity_id: input_boolean.bedtime_emily
+        state: 'off'
+      - condition: state
+        entity_id: input_boolean.bedtime_sean
+        state: 'off'
+    action:
+      - service: input_boolean.turn_off
+        data:
+          entity_id: input_boolean.bedroom_occupied
+```
+**The Trigger**
+1. If all motions sensors do not detect any motion of X minutes, the automation begins.
+
+**The Conditions**
+1. Conditions two and three just ensure that the bedroom remains occupied if we are watching anything on our bedroom TV. These also use "Not Conditions" like previous automations.
+1. While similar to two and three, Condition Four checks to see if our Bedroom Google Home Mini is currently playing any music. It too uses a "Not Condition."
+1. Conditions five and six check to see if we are not asleep and awake.
+
+**The Action**
+1. If all conditions are met, the Bedroom input boolean is turned off. This can affect whether or not the Living Room is occupied or not.
+
