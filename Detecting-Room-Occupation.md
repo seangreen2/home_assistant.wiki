@@ -5,7 +5,7 @@ Without being able to rely on a constant stream of constantly updating data like
 Please note that this is a constant work in progress and I am continually making tweaks to the system to have it more accurate and representative of our lifestyle. Your home and lifestyle are probably wildly different than mine and you should adjust as appropriate.
 ***
 
-First, my detection primarily is dependent on motion sensors which also controls our lighting. The automations are heavily designed around the triggering of our motion sensors. If you don't have any, there are ways to trigger presence, but these are probably the best method for the initial detection. The Wyze Motion sensors (INSERT LINK) are the cheapest I have found so far and can integrate with Home Assistant with this Custom Component (INSERT LINK.)
+First, my detection primarily is dependent on motion sensors which also controls our lighting. The automations are heavily designed around the triggering of our motion sensors. If you don't have any, there are ways to trigger presence, but these are probably the best method for the initial detection. The [Wyze Motion Sensors](https://wyze.com/wyze-sense.html) are the cheapest I have found so far and can integrate with Home Assistant with this [Custom Component](https://github.com/kevinvincent/ha-wyzesense)
 
 Second, here's my way of thinking when it comes to triggering and then maintaining room occupancy just to give you an idea how and why I set the automations up as I have.
 
