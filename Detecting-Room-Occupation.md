@@ -263,3 +263,29 @@ Here's how the system determines if the Bedroom is unoccupied.
 **The Action**
 1. If all conditions are met, the Bedroom input boolean is turned off. This can affect whether or not the Living Room is occupied or not.
 
+## Usage
+And that's really about it. Once you have your Master Room determined, all you really have to do is figure out what kind of parameters you want for each of the other rooms to determine their occupancy. You can use a wide variety of devices to accomplish this, but I have tried to keep this as simple as possible for our needs. 
+
+I'm still constantly tweaking as time goes but as of today it has been 100% accurate with the both of us at home. The Occupied Input Booleans are used in various automations such as the one I use to turn off the lights in our Living Room. 
+
+The system checks every five minutes to see if the Living Room is occupied or not and goes from there.
+```
+- alias: Living Room Lights off
+  initial_state: 'on'
+  trigger:
+    platform: time_pattern
+    minutes: '/5'
+  condition:
+    condition: and
+    conditions:
+      - condition: state
+        entity_id: input_boolean.living_room_occupied
+        state: 'off'
+      - condition: template
+        value_template: "{{ not is_state('media_player.plex_living_room_tv', 'paused') }}" # NOT condition
+  action:
+    - service: light.turn_off
+      data:
+        entity_id: light.living_room
+        transition: 2
+```
