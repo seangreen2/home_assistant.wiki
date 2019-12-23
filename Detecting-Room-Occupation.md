@@ -56,10 +56,51 @@ Let's get to the automations and begin with our Master Room. Here's what I use f
 ```
 **The Triggers**
 1. The first trigger is a motion trigger. I use several motion sensors per room and then group them. The group allows for only one sensor, rather than all, to be triggered to start the whole automation. This also makes for cleaner YAML and it's much easier to maintain a group rather than add more entities to every automation you want to change.
-1. Triggers two and three are for our Roku TV. Basically whenever the TV is on a certain channel or something playing on Plex, the system knows we are obviously in the Living Room.
+1. Triggers two and three are for our Roku TV. Basically whenever the TV is on a certain channel or something playing on Plex, the system knows we are obviously in the Living Room. They are using "Not Conditions" so whenever their state is something other than _unavailable_ (essentially whenever the TV is on), the automation triggers.
 
 **The Conditions**
 1. We have two cats and we don't want to accidentally have our system triggered when neither of us are home. This condition prevents that.
 
 **The Action**
 1. Simply enough, this triggers the Living Room input boolean on.
+
+***
+And now here's where things will get a little confusing and will require a bit of planning. Here's what I have for determining when the Living Room is unoccupied.
+```
+  - alias: Living Room unoccupied
+    initial_state: 'on'
+    trigger:
+      - platform: state
+        entity_id: group.living_room_motion
+        to: 'off'
+        for:
+          minutes: '8'
+    condition:
+      condition: and
+      conditions:
+        - condition: state
+          entity_id: input_boolean.living_room_occupied
+          state: 'on'
+        - condition: or
+          conditions:
+            - condition: state
+              entity_id: input_boolean.office_occupied
+              state: 'on'
+              for:
+                minutes: '9'
+            - condition: state
+              entity_id: input_boolean.bedroom_occupied
+              state: 'on'
+              for:
+                minutes: '9'
+        - condition: template
+          value_template: "{{ not is_state('media_player.plex_living_room_tv', 'paused') }}" # NOT condition
+        - condition: template
+          value_template: "{{ not is_state('media_player.plex_living_room_tv', 'playing') }}" # NOT condition
+        - condition: template
+          value_template: "{{ not is_state('media_player.living_room_tv', 'playing') }}" # NOT condition
+    action:
+      - service: input_boolean.turn_off
+        data:
+          entity_id: input_boolean.living_room_occupied
+```
