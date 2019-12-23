@@ -148,3 +148,65 @@ Let's get to the other rooms now. I only have two, but you may have more you wan
 **The Action**
 1. The Office input boolean is turned on. This also begins the timer to determine if we are in the Living Room still or not. 
 
+***
+And now here's what I use to determine if the Office becomes unoccupied. A lot of these will look familiar.
+```
+  - alias: Office unoccupied
+    initial_state: 'on'
+    trigger:
+      - platform: state
+        entity_id: group.office_motion
+        to: 'off'
+        for:
+          minutes: 5
+      - platform: template
+        value_template: "{{ not is_state('sensor.steam_XXXXXXXXXXXXXX', 'online') }}" # NOT condition
+    condition:
+      - condition: state
+        entity_id: input_boolean.office_occupied
+        state: 'on'
+      - condition: state
+        entity_id: group.office_motion
+        state: 'off'
+      - condition: template
+        value_template: "{{ not is_state('sensor.steam_XXXXXXXXXXXXXX', 'online') }}" # NOT condition
+    action:
+      - service: input_boolean.turn_off
+        data:
+          entity_id: input_boolean.office_occupied
+```
+**The Trigger**
+1. If any motion is not detected for X minutes, the automation will begin.
+1. Another "Not Condition" that looks to see if the Steam Sensor reports that I'm no longer online.
+
+**The Conditions**
+1. These three conditions may seem redundant, but they're here to prevent any false positives. At first some things didn't run so smoothly without them and I have had any problems since. Up to to you to include them, but I recommend it.
+
+**The Action**
+1. Once all conditions have been met, the Office input boolean will be switched off. This in turn will affect whether or not the Living Room will remain occupied.
+
+***
+### The Bedroom
+Finally the final room, the Bedroom. This will be very similar in practice to the Office so you can probably gloss over if you feel like you get the gist of this.
+```
+  - alias: Bedroom occupied
+    initial_state: 'on'
+    trigger:
+      - platform: state
+        entity_id: group.bedroom_motion
+        to: 'on'
+      - platform: state
+        entity_id: input_boolean.sean_bedtime
+        to: 'on'
+      - platform: state
+        entity_id: input_boolean.emily_bedtime
+        to: 'on'
+    condition:
+      - condition: state
+        entity_id: group.family
+        state: 'home'
+    action:
+      - service: input_boolean.turn_on
+        data:
+          entity_id: input_boolean.bedroom_occupied
+```
