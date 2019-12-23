@@ -32,6 +32,7 @@ To begin this process we will need to first create our Input Booleans. These are
 ```
 
 ## Automations
+### The Living Room
 Let's get to the automations and begin with our Master Room. Here's what I use for determining if our Living Room is occupied.
 
 ```
@@ -114,3 +115,36 @@ And now here's where things will get a little confusing and will require a bit o
 
 **The Action**
 1. If all the conditions are met, the Living Room input boolean will be turned off allowing for other automations to begin turning off lights.
+
+***
+### The Office
+Let's get to the other rooms now. I only have two, but you may have more you want to detect and you will have to adjust accordingly. The Office is next.
+```
+  - alias: Office occupied
+    initial_state: 'on'
+    trigger:
+      - platform: state
+        entity_id: group.office_motion
+        to: 'on'
+      - platform: state
+        entity_id: sensor.steam_XXXXXXXXXXXXXX
+        to: 'online'
+    condition:
+      - condition: state
+        entity_id: group.family
+        state: 'home'
+    action:
+      - service: input_boolean.turn_on
+        data:
+          entity_id: input_boolean.office_occupied
+```
+**The Triggers**
+1. Self explanatory, any motion will trigger the automation.
+1. I use the Steam Sensor component to monitor if I'm currently on my computer or not. If I go AFK for five minutes, the status goes from _online_ to _away_.
+
+**The Conditions**
+1. Once again, cats.
+
+**The Action**
+1. The Office input boolean is turned on. This also begins the timer to determine if we are in the Living Room still or not. 
+
