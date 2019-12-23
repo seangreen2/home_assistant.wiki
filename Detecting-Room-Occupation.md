@@ -92,7 +92,7 @@ And now here's where things will get a little confusing and will require a bit o
               entity_id: input_boolean.bedroom_occupied
               state: 'on'
               for:
-                minutes: '9'
+                minutes: '8'
         - condition: template
           value_template: "{{ not is_state('media_player.plex_living_room_tv', 'paused') }}" # NOT condition
         - condition: template
@@ -104,3 +104,13 @@ And now here's where things will get a little confusing and will require a bit o
         data:
           entity_id: input_boolean.living_room_occupied
 ```
+**The Triggers**
+1. If all the motion sensors do not detect any motion for 8 minutes, the automation will begin.
+
+**The Conditions**
+1. The first condition just prevents the automation from firing every unless the input boolean is already on. Not totally necessary, but I prefer to have it in there.
+1. These two conditions are important. If either the Office or Bedroom have been occupied for X minutes, the system assumes that those rooms are now occupied rather than the Living Room.
+1. Conditions four, five, and six all ensure that the room remains occupied while watching something on the TV.
+
+**The Action**
+1. If all the conditions are met, the Living Room input boolean will be turned off allowing for other automations to begin turning off lights.
