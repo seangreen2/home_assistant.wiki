@@ -11,4 +11,55 @@ Second, here's my way of thinking when it comes to triggering and then maintaini
 
 Upon motion trigger, the lights will come on in the room as well as trigger an input boolean for that room. From there, a timer begins in the event motion is no longer detected for X minutes. If no more motion is detected, then the lights and input boolean simply shut off until the next motion event. However, if a device, such as the TV, is currently in use then the timer will repeat itself until it sees that device is no longer in use.
 
-Pretty simple so far. Things get a little more complicated when you add more people and rooms to the mix which makes finding a harmony a bit more challenging.
+Pretty simple so far although things get a little more complicated when you add more people and rooms to the mix which makes finding a harmony a bit more challenging.
+
+In our home, I detect occupation for three rooms: Living Room, Office, and Bedroom. I did try adding bathrooms as well but those caused way more problems than I wanted to deal with. Something that helped me was determining what our "Master Room" would be, which is the room we spend a majority of our time in. For us, this is our Living Room and the system will assume we are in there upon occupation and will maintain it longer than the other rooms by default.
+
+## Input Booleans
+To begin this process we will need to first create our Input Booleans. These are what the system will look to see are triggered or not to determine the next steps it should take. I only have three, but you can add more as necessary.
+```
+  office_occupied:
+    name: Office Occupied
+    initial: false
+
+  living_room_occupied:
+    name: Living Room Occupied
+    initial: false
+
+  bedroom_occupied:
+    name: Bedroom Occupied
+    initial: false
+```
+
+## Automations
+Let's get to the automations and begin with our Master Room. Here's what I use for determining if our Living Room is occupied.
+
+```
+  - alias: Living Room occupied
+    initial_state: 'on'
+    trigger:
+      - platform: state
+        entity_id: group.living_room_motion
+        to: 'on'
+      - platform: template
+        value_template: "{{ not is_state('media_player.living_room_tv', 'unavailable') }}" # NOT condition
+      - platform: template
+        value_template: "{{ not is_state('media_player.plex_living_room_tv', 'unavailable') }}" # NOT condition
+    condition:
+      - condition: state
+        entity_id: group.family
+        state: 'home'
+    action:
+      - service: input_boolean.turn_on
+        data:
+          entity_id: input_boolean.living_room_occupied
+```
+**The Triggers**
+1. The first trigger is a motion trigger. I use several motion sensors per room and then group them. The group allows for only one sensor, rather than all, to be triggered to start the whole automation. This also makes for cleaner YAML and it's much easier to maintain a group rather than add more entities to every automation you want to change.
+1. Triggers two and three are for our Roku TV. Basically whenever the TV is on a certain channel or something playing on Plex, the system knows we are obviously in the Living Room.
+
+**The Conditions**
+1. We have two cats and we don't want to accidentally have our system triggered when neither of us are home. This condition prevents that.
+
+**The Action**
+1. Simply enough, this triggers the Living Room input boolean on.
