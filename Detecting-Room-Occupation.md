@@ -295,3 +295,6 @@ The system checks every five minutes to see if the Living Room is occupied or no
         entity_id: light.living_room
         transition: 2
 ```
+***
+
+[<img src="https://i.imgur.com/j7pTcmh.png">](https://www.buymeacoffee.com/gi2L3VGSo)
