@@ -1,4 +1,4 @@
-## Due to Google's API changes the Google Home integration will soon be removed from Home Assistant and I will eventually remove this page from my wiki. I have developed a Room Presence Logic automation that I will write up about when I have the time.
+## Due to Google's API changes the Google Home integration will soon be removed from Home Assistant and I will eventually remove this page from my wiki. I have developed a Room Presence Logic automation 
 
 ---
 
