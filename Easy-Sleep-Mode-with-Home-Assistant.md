@@ -60,6 +60,50 @@ Now it's time to start making automations, but first we need our trigger. Go tak
 2. The second turns on our bedroom ceiling fan. This action is mostly an example of what other things you can do.
 3. The third action is entirely optional but recommended. This action will trigger an Input Boolean which I use in other automations as a condition. For example, we use motion sensors in our home and use them to turn on lights. With this Input Boolean, I can have a condition in other automations that only will trigger if we're awake. Very useful when you have cats who like to trigger everything.
 
+***
+
+Now let's make an automation for when you wake up and want to get out of bed.
+
+```
+- alias: 'Good morning'
+  initial_state: on
+  trigger:
+    platform: state
+    entity_id: sensor.sean_pixel_3_battery_state
+    to: 'discharging'
+  condition:
+    condition: and
+    conditions:
+      - condition: state
+        entity_id: group.family
+        state: 'home'
+      - condition: time
+        after: '06:00:00'
+        before: '10:00:00'
+  action:
+    - service: light.turn_on
+      data:
+        entity_id: light.bedroom
+        brightness_pct: 100
+        transition: 60
+    - service: switch.turn_off
+      data:
+        entity_id: switch.bedroom_fan
+    - service: input_boolean.turn_off
+      data:
+        entity_id: input_boolean.bedtime_sean
+
+```
+The conditions are pretty much the same as the previous automation. Just edit the times to your own personal schedule.
+
+## The Actions
+1. The first action is an example for when you have dimmable smart bulbs. This will have your bulbs start at 0% brightness and then gradually brighten to 100% brightness over the course of one minute. You can adjust these timings and brightness to your liking. If you have smart switches, you can remove the brightness and transition options.
+2. The bedroom fan is switched off.
+3. The Sleeping Input Boolean is switched off to allow other automations to run without issue.
+
+***
+
+And that's it! The Home Assistant Companion App has opened a lot of possibilities for easy automations. I encourage you to take a look through all the sensors that app can use and make some automations of your own.
 
 
 [<img src="https://i.imgur.com/j7pTcmh.png">](https://www.buymeacoffee.com/gi2L3VGSo)
