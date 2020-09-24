@@ -19,6 +19,31 @@ Once you have set up the mobile app correctly and connected it, the device shoul
 
 ***
 
-Now it's time to start making automations, but first we need our trigger. Go take a look at your States under the Developer Tools and scroll down to your Sensors until you find your [phone's battery status](https://i.imgur.com/OtHJ7fw.png). It will either say "discharging" or "charging."
+Now it's time to start making automations, but first we need our trigger. Go take a look at your States under the Developer Tools and scroll down to your Sensors until you find your [phone's battery status](https://i.imgur.com/OtHJ7fw.png). It will either say "discharging" or "charging." We found our trigger so let's make this automation.
+
+```
+- alias: Bed time
+  initial_state: on
+  trigger:
+    platform: state
+    entity_id: sensor.sean_pixel_3_battery_state
+    to: 'charging'
+  condition:
+    condition: and
+    conditions:`
+      - condition: state
+        entity_id: group.family
+        state: 'home'
+  action:
+    - service: light.turn_off
+      data:
+        entity_id: light.bedroom
+    - service: switch.turn_on
+      data:
+        entity_id: switch.bedroom_fan
+
+```
+
+
 
 [<img src="https://i.imgur.com/j7pTcmh.png">](https://www.buymeacoffee.com/gi2L3VGSo)
