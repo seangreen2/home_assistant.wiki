@@ -1,4 +1,4 @@
-This is going to be a super basic tutorial on how to begin using the Home Assistant app to to notify your Home Assistant server that you are ready to go to sleep. This tutorial will turn off all your lighting whenever you plugin in your phone to charge at night before going to sleep. You should be able to take this example and also adapt it to other automations as needed.
+This is going to be a super basic tutorial on how to begin using the Home Assistant app to to notify your Home Assistant server that you are ready to go to sleep. This tutorial will turn off all your lighting whenever you plug in in your phone to charge at night before going to sleep. You should be able to take this example and also adapt it to other automations as needed.
 
 **What You'll Need:**
 
@@ -19,7 +19,7 @@ Once you have set up the mobile app correctly and connected it, the device shoul
 
 ***
 
-Now it's time to start making automations, but first we need our trigger. Go take a look at your States under the Developer Tools and scroll down to your Sensors until you find your [phone's battery status](https://i.imgur.com/OtHJ7fw.png). It will either say "discharging" or "charging." We found our trigger so let's make this automation.
+Now it's time to start making automations, but first we need our trigger. Go take a look at your States under the Developer Tools and scroll down to your Sensors until you find your [phone's battery status](https://i.imgur.com/OtHJ7fw.png). It will either say "discharging" or "charging." In my experience the app is almost instant when plugging in a charging cable so there's almost no delay when triggering. We found our trigger so let's make this automation.
 
 ```
 - alias: 'Bedtime'
