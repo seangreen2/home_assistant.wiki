@@ -22,7 +22,7 @@ Once you have set up the mobile app correctly and connected it, the device shoul
 Now it's time to start making automations, but first we need our trigger. Go take a look at your States under the Developer Tools and scroll down to your Sensors until you find your [phone's battery status](https://i.imgur.com/OtHJ7fw.png). It will either say "discharging" or "charging." We found our trigger so let's make this automation.
 
 ```
-- alias: Bed time
+- alias: 'Bedtime'
   initial_state: on
   trigger:
     platform: state
@@ -30,10 +30,13 @@ Now it's time to start making automations, but first we need our trigger. Go tak
     to: 'charging'
   condition:
     condition: and
-    conditions:`
+    conditions:
       - condition: state
         entity_id: group.family
         state: 'home'
+      - condition: time
+        after: '21:00:00'
+        before: '03:00:00'
   action:
     - service: light.turn_off
       data:
@@ -41,8 +44,21 @@ Now it's time to start making automations, but first we need our trigger. Go tak
     - service: switch.turn_on
       data:
         entity_id: switch.bedroom_fan
+    - service: input_boolean.turn_on
+      data:
+        entity_id: input_boolean.bedtime_sean
 
 ```
+## The Conditions
+
+1. We only want this automation firing if we're at home. This is to prevent you accidentally triggering anything when you're in your car at night an decide to charge your phone.
+2. We also only want this automation starting at a specific time of the evening. In my example the automation will only trigger between 9:00pm and 3:00am. Adjust this to your own schedule. 
+
+## The Actions
+
+1. The first action will turn off the bedroom lights. In my home I have it turn off all lights in the house, but this is up to you.
+2. The second turns on our bedroom ceiling fan. This action is mostly an example of what other things you can do.
+3. The third action is entirely optional but recommended. This action will trigger an Input Boolean which I use in other automations as a condition. For example, we use motion sensors in our home and use them to turn on lights. With this Input Boolean, I can have a condition in other automations that only will trigger if we're awake. Very useful when you have cats who like to trigger everything.
 
 
 
