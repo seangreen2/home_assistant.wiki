@@ -58,7 +58,7 @@ Now it's time to start making automations, but first we need our trigger. Go tak
 
 1. The first action will turn off the bedroom lights. In my home I have it turn off all lights in the house, but this is up to you.
 2. The second turns on our bedroom ceiling fan. This action is mostly an example of what other things you can do.
-3. The third action is entirely optional but recommended. This action will trigger an Input Boolean which I use in other automations as a condition. For example, we use motion sensors in our home and use them to turn on lights. With this Input Boolean, I can have a condition in other automations that only will trigger if we're awake. Very useful when you have cats who like to trigger everything.
+3. The third action is entirely optional but recommended. This action will trigger an [Input Boolean](https://www.home-assistant.io/integrations/input_boolean/) which I use in other automations as a condition. For example, we use motion sensors in our home and use them to turn on lights. With this Input Boolean, I can have a condition in other automations that only will trigger if we're awake. Very useful when you have cats who like to trigger everything.
 
 ***
 
