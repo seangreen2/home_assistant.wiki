@@ -2,7 +2,7 @@ This is going to be a super basic tutorial on how to begin using the Home Assist
 
 **What You'll Need:**
 
-* An Smart Phone
+* A Smart Phone
 
 * Smart Bulbs or Smart Switches
 
