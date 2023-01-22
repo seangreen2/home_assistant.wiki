@@ -1,4 +1,4 @@
-Welcome to the home_assistant wiki!#### Here you will find various tutorials for the more complex automatons I have made in Home Assistant. I hope they can benefit your smart home as much as they have for mine.
+Here you will find various tutorials for the more complex automatons I have made in Home Assistant. I hope they can benefit your smart home as much as they have for mine.
 
 Please note that these tutorials are written with the assumption that you have an understanding of YAML and how to set up your Home Assistant configurations.
 
