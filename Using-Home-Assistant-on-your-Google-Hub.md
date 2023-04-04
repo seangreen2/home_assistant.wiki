@@ -50,7 +50,7 @@ cast_ha_nesthub:
                 url: http://192.168.1.x:8123/dashboard-hub/0?kiosk
                 force: true
             - delay:
-                seconds: 15
+                seconds: 5
             - service: media_player.volume_set
               data:
                 volume_level: 0.6
