@@ -1,4 +1,4 @@
-![](https://preview.redd.it/oxyk477uo9da1.jpg?width=1024&auto=webp&v=enabled&s=a0a09c119833d32788385985d540f3979e563604)
+![](https://i.redd.it/tnqeee171vra1.jpg)
 
 Someone of you may be like me and once you actually saw just how much the Google Hub could do, you were left pretty disappointed in just how much it couldn't do. Thankfully there is no shortage of brilliant and creative people in the HA community. It's actually very easy to get this going and here are the steps taken below.
 
