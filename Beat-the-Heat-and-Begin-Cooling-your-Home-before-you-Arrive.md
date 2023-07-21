@@ -120,12 +120,8 @@ Now here's the Proximity automation. The trigger here is important because as so
 
 **The Actions:**
 
-1. Our Nest supports several different Operation Modes: Cool, Heat, Heat_Cool, Eco, and Off. Depending on the current season, I have HA automatically change the Operation Mode to whatever is appropriate. In Spring and Summer it will change to Cool, Fall it will change to Heat_Cool, and Winter it will change to Heat_Cool. To use this setup you will also need to add the following to your *sensors.yaml*:
+1. Our Nest supports several different Operation Modes: Cool, Heat, Heat_Cool, Eco, and Off. Depending on the current season, I have HA automatically change the Operation Mode to whatever is appropriate. In Spring and Summer it will change to Cool, Fall it will change to Heat_Cool, and Winter it will change to Heat_Cool. To use this setup you will also need to add the Season integration in Home Assistant
 
-```
-  - platform: season
-    type: astronomical
-```	
 2. The second action simply turns off the Nest's Away Mode.
 
 ---
